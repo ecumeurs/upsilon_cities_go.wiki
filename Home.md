@@ -4,6 +4,4 @@ Welcome to the upsilon_cities_go wiki!
 
 [Router: How to add a route](router_route)
 
-[Router: Middleware](router_middleware)
-
 [Tools & Tips](tools_and_tips)
