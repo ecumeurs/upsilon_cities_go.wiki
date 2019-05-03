@@ -4,4 +4,6 @@ Welcome to the upsilon_cities_go wiki!
 
 [Router: How to add a route](router_route)
 
+[Controller: Anatomy of a handling function](controller_handler)
+
 [Tools & Tips](tools_and_tips)
