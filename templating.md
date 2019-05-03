@@ -96,6 +96,9 @@ Can be invoked in the template using:  {{ template "name" . }}
 ### Function
 
 It seem we can add function, but I haven't experimented with that yet, nor I have added it to the API ;)
+Based on https://astaxie.gitbooks.io/build-web-application-with-golang/en/07.4.html
+
+
 
         package main
 
