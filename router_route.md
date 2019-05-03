@@ -70,5 +70,22 @@ String variable are possible, but at the moment tools doesn't have accessor for 
 
 Don't try to get other kind of variable as int and string, it could get dangerous. 
 
+### Middleware
+
+They're just like other handling functions, almost ;) 
+
+As a matter of fact they're actually function generator (means they get evaluated at EACH request ... loads of potential fun here ;p ) 
+
+Basic definition and implementation of a middleware looks like this:
+
+`func nothingMw(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
+		next.ServeHTTP(w, req)
+        }
+}`
+
+**BUT** contrary to our usual request handler function, they **must** call on to `next.ServeHTTP(w, req)`
+
+Note: you may call next.ServerHTTP whenever you wish within the function. This will call next middleware up to the actuall handling function. Thus all code after this call will be activated after request execution. 
 
 
