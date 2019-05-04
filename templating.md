@@ -21,6 +21,10 @@ Most of the files we will use will be stored in **web** folder
 
 And that's it !
 
+### Reloading required ?
+
+When altering **templates** or **shared** no reloading should be required. ATM altering layouts will need a reload !
+
 ### Basic template layout
 
 When you create a new template, at least use this as base:
