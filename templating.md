@@ -23,7 +23,7 @@ And that's it !
 
 ### Reloading required ?
 
-When altering **templates** or **shared** no reloading should be required. ATM altering layouts will need a reload !
+When altering **templates** or **shared** or **layout** no reloading should be required. 
 
 ### Basic template layout
 
