@@ -13,7 +13,8 @@ Most of the files we will use will be stored in **web** folder
   * all templates must follow a simple <context>/<name> layout
   For example: the template to display a map (for example in return to /map/{map_id} => Show ) would be stored in folder map in file show.html.tmpl
   * all templates file must have extension .html.tmpl
-* shared: That's mostly for layout ;) it's a template as well. 
+* shared: these template files are added to all template. They're tools and meant to be used with {{template "name" .}} 
+* layout: layouts are base layout files ( contains <html> <head> <body > ... ) its if you want to really tweak general appearance. simply provide a nice {{ define "main" }} {{end}} template and you're ready to go. ;)
 * static: Contains static files served by the webserver, like javascripts, css, images, etc ...
   * css
   * js
