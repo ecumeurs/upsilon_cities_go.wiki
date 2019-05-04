@@ -64,4 +64,7 @@ Of course some error can't be acted upon ... but still ;)
 
 A Web request may end up with a redirection ( for example validating a creation will usually redirect user to the display of its creation: POST /map => GET /map/{id}  )
 
-For this use: `http.Redirect(w, req, fmt.Sprintf("/map/%d", grid.ID), http.StatusSeeOther)` in place of template rendering !
+For this use: `tools.Redirect(w, req,"/map")` in place of template rendering ! Dont forget to return  ;) any other write = death to you and your familly.
+
+When request should fail for any reason use: `tools.Fail(w,req,"reason", "redirect route")`
+
