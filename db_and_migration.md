@@ -25,4 +25,14 @@ When adding data to stored structs ( like grid, cities, and the like ;) ) There 
 Bear in mind that IF data is interconnected with other struct, loading from DB won't recreate that connection ... So take necessary steps
 (For example, loading the map from DB require also fetching cities from db, which in turn require fetching neighbourhood relationships and mapping all that in a coherent manner )
 
+## Of using query and query results 
+
+When calling upon a `db.Handler.Query`(or `db.Handler.Exec` for that mater), you'll get in reply an *sql.Rows item. 
+
+This item MUST be itered over using `sql.Rows.Next()`; it'll actually move the cursor of the reply to next row of result. 
+
+To get data, you will have to use `sql.Rows.Scan()` to fill all selected fields ... That's an operation that must happend in one go ;) 
+
+Once you've finished iterating over rows, never forget to call **`sql.Rows.Close()`** as without that, connection to db server is kept open and not released ... ever. And you may/will end up with a nice message from DB Driver ;) 
+
 
