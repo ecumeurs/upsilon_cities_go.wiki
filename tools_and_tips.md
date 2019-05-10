@@ -13,6 +13,38 @@ It also provide a killer log `log.Fatalf("Death or TchiTchi")` which will kill t
 
 Try also to contextualize log by prepending the log with package name or something significant. ("City: Updated City %d ..."; "Grid: Created road ...") It helps when file name is unique acros the project ;) but don't count too much on it.
 
+### Tests
 
+Each packages in `lib` should have a `<package>_test.go` file associated
 
+Tests within this file must: 
+
+* Have a name: `Test<Something>(t *testing.T)` 
+* Name must be quite specific and descriptive (may be a quite long name actually ;p)
+
+OR in case of benchmark use: 
+
+* Have a name: `Test<Something>(b *testing.B)` 
+
+More infos: https://golang.org/pkg/testing/ 
+
+Running test by calling : 
+
+`go test path/to/package` 
+
+More arguments here: https://golang.org/cmd/go/#hdr-Testing_flags
+
+Tests can be grouped thus
+
+`
+func TestFoo(t *testing.T) {
+    // <setup code>
+    t.Run("A=1", func(t *testing.T) { ... })
+    t.Run("A=2", func(t *testing.T) { ... })
+    t.Run("B=1", func(t *testing.T) { ... })
+    // <tear-down code>
+}
+`
+
+This allow to have a single instance of setup / tear down of the environment. 
 
