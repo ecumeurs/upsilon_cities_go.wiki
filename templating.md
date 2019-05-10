@@ -1,6 +1,8 @@
 ### Where's What
 
 Official doc: https://golang.org/pkg/html/template/
+Note: it's based also on this: https://golang.org/pkg/text/template/
+Means we can call on struct functions, and range over maps as well !!!
 
 Used doc for templating system here: https://hackernoon.com/golang-template-2-template-composition-and-how-to-organize-template-files-4cb40bcdf8f6
 
