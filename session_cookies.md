@@ -18,11 +18,17 @@ If you want explicitely to Close a session call tools.CloseSession() => it will 
 
 To set some data : 
 
-session.Values["foo"] = "bar"
+`session.Values["foo"] = "bar"`
 
 To get some data: 
 
-session.Values["foo"].(string) // need to be casted. 
+`session.Values["foo"].(string)` // need to be casted. 
+
+you can test casting: 
+
+    if person, ok := val.(*Person); !ok {
+        // Handle the case that it's not an expected type
+    }
 
 ### Flash Value 
 
