@@ -12,6 +12,8 @@ To generate nice new web page here:
 
 [Templating: How to display a web page](templating)
 
+[Session and Cookies](session_cookies)
+
 Versions:
 
 [V1 MVP](v1_mvp)
