@@ -127,3 +127,8 @@ Hopefully we'll get a link to this through middleware as well someday ;)
 
 Once the function is registered simply call on it  (for example function IsLogged() bool) => `{{ if IsLogged }} Logged {{ else }} Not logged {{end }}`
 
+### Existing functions
+
+* IsLogged() bool tell whether user is logged or not (ahah)
+* IsAdmin() bool tell whether user is admin or not
+* CurrentUser() *User, error provide access to current user. Expected is user is logged. otherwise it's gonna be though. 
