@@ -109,63 +109,21 @@ Can be invoked in the template using:  {{ template "name" . }}
 It seem we can add function, but I haven't experimented with that yet, nor I have added it to the API ;)
 Based on https://astaxie.gitbooks.io/build-web-application-with-golang/en/07.4.html
 
+https://curtisvermeeren.github.io/2017/09/14/Golang-Templates-Cheatsheet#functionCalls
 
 
-        package main
+Globally: one can call struct functions directly ( for example `func (u User) Jump() string` can be called using 
+`{{.User.Jump}}` provided User is present in current context ;) 
 
-        import (
-            "fmt"
-            "html/template"
-            "os"
-            "strings"
-        )
+If you want to access data from outside current controller scope, you need to feed the template with the data in another fashion: by adding functions. 
 
-        type Friend struct {
-            Fname string
-        }
+To add function go to `web/templates/functions.go` 
+There you can register functions that will be callable in any templates. Note: you MUST forward declare every functions in 
+`PreLoadFunctions()` otherwise template parsing will crash. 
 
-        type Person struct {
-            UserName string
-            Emails   []string
-            Friends  []*Friend
-        }
+You may provide a full implementation whenever you'll require the data ... Of course LoadFunctions will do the trick if necessary, but controller can provide them himself. 
 
-        func EmailDealWith(args ...interface{}) string {
-            ok := false
-            var s string
-            if len(args) == 1 {
-                s, ok = args[0].(string)
-            }
-            if !ok {
-                s = fmt.Sprint(args...)
-            }
-            // find the @ symbol
-            substrs := strings.Split(s, "@")
-            if len(substrs) != 2 {
-                return s
-            }
-            // replace the @ by " at "
-            return (substrs[0] + " at " + substrs[1])
-        }
+Hopefully we'll get a link to this through middleware as well someday ;) 
 
-        func main() {
-            f1 := Friend{Fname: "minux.ma"}
-            f2 := Friend{Fname: "xushiwei"}
-            t := template.New("fieldname example")
-            t = t.Funcs(template.FuncMap{"emailDeal": EmailDealWith})
-            t, _ = t.Parse(`hello {{.UserName}}!
-                        {{range .Emails}}
-                            an emails {{.|emailDeal}}
-                        {{end}}
-                        {{with .Friends}}
-                        {{range .}}
-                            my friend name is {{.Fname}}
-                        {{end}}
-                        {{end}}
-                        `)
-            p := Person{UserName: "Astaxie",
-                Emails:  []string{"astaxie@beego.me", "astaxie@gmail.com"},
-                Friends: []*Friend{&f1, &f2}}
-            t.Execute(os.Stdout, p)
-        }
+Once the function is registered simply call on it  (for example function IsLogged() bool) => `{{ if IsLogged }} Logged {{ else }} Not logged {{end }}`
 
