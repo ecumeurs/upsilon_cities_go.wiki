@@ -129,6 +129,9 @@ Once the function is registered simply call on it  (for example function IsLogge
 
 ### Existing functions
 
-* IsLogged() bool tell whether user is logged or not (ahah)
-* IsAdmin() bool tell whether user is admin or not
-* CurrentUser() *User, error provide access to current user. Expected is user is logged. otherwise it's gonna be though. 
+You may find implementation here: web/templates/functions.go
+Note: most of these functions are also available through web/tools/tools.go and are available to Controllers. 
+
+* `IsLogged() bool` tell whether user is logged or not (ahah)
+* `IsAdmin() bool` tell whether user is admin or not
+* `CurrentUser() *User`, error provide access to current user. Expected is user is logged. otherwise it's gonna be though. 
