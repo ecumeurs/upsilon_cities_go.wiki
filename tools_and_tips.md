@@ -48,3 +48,19 @@ func TestFoo(t *testing.T) {
 
 This allow to have a single instance of setup / tear down of the environment. 
 
+
+### API 
+
+Read json from website ( web page send json data to server ) 
+
+
+
+    func test(rw http.ResponseWriter, req *http.Request) {
+        decoder := json.NewDecoder(req.Body)
+        var t test_struct
+        err := decoder.Decode(&t)
+        if err != nil {
+            panic(err)
+        }
+        log.Println(t.Test)
+    }
