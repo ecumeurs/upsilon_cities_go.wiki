@@ -64,3 +64,44 @@ Read json from website ( web page send json data to server )
         }
         log.Println(t.Test)
     }
+
+### Debug
+
+https://github.com/Microsoft/vscode-go/wiki/Debugging-Go-code-using-VS-Code
+
+install delve: go get -u github.com/go-delve/delve/cmd/dlv
+
+Ensure:  .vscode/launch.json 
+Must looks like that :
+
+    
+        {
+            "name": "Launch",
+            "type": "go",
+            "request": "launch",
+            "mode": "auto",
+            "program": "${workspaceFolder}",
+            "env": {},
+            "args": []
+        },
+        {
+            "name": "Remote",
+            "type": "go",
+            "request": "launch",
+            "remotePath": "${workspaceFolder}",
+            "mode": "remote",
+            "port": 2345,
+            "host": "127.0.0.1",
+            "program": "${workspaceFolder}",
+            "env": {},
+            "args": []
+        }
+
+
+execute this (instead of upsilon_cities_go) 
+
+    dlv debug --headless --listen=:2345 --log --api-version=2
+
+Start the app with nice debug ;) 
+
+Should work fine enough.
