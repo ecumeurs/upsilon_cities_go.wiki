@@ -7,4 +7,4 @@ Joining the project:
 
 * [Get PostgreSQL](https://www.postgresql.org/download/)
 * Create your database with PostgreSQL
-* Configure your project by creating a config.go in the config folder. Copy the informations from config.go.sample and change the values to match the config you want (database name, system directory separator (linux:"/", windows:"\\")
+* Configure your project by creating a system.json & gameplay.json in the config folder. Copy the informations from config.go.sample and change the values to match the config you want (database name, system directory separator (linux:"/", windows:"\\")
